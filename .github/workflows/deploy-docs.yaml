@@ -32,6 +32,8 @@ jobs:
 
     runs-on: [self-hosted, Linux, X64, nuc]
     timeout-minutes: 15
+    outputs:
+      build_failure_reason: ${{ steps.vuepress.outputs.failure_reason }}
 
     steps:
       - uses: actions/checkout@v4
@@ -54,10 +56,40 @@ jobs:
 
       # run build script
       - name: Build VuePress site
-        run: npm run docs:build
+        id: vuepress
+        shell: bash
+        run: |
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          build_status=0
+          npm run docs:build 2>&1 | tee "$log" || build_status=$?
+
+          link_warnings=$(sed -n 's/^.*Broken links found in /Broken links found in /p' "$log")
+          changelog_warnings=$(printf '%s\n' "$link_warnings" | sed -n '/^Broken links found in reference\/changelogs\//p')
+          docs_errors=$(printf '%s\n' "$link_warnings" | sed '/^Broken links found in reference\/changelogs\//d')
+          if [[ -n "$changelog_warnings" ]]; then
+            printf 'changelog_warning=%s\n' "$(printf '%s' "$changelog_warnings" | paste -sd ' ' | cut -c 1-1500)" >> "$GITHUB_OUTPUT"
+          fi
+          if (( build_status != 0 )); then
+            printf 'failure_reason=%s\n' "$(printf '%s' "${docs_errors:-VuePress build failed (exit $build_status). See the build log for details.}" | paste -sd ' ' | cut -c 1-1500)" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$build_status"
         env:
           # @see https://docs.github.com/en/actions/reference/authentication-in-a-workflow#about-the-github_token-secret
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_COLOR: '0'
+
+      - name: Report broken changelog links to Discord
+        if: ${{ !cancelled() && steps.vuepress.outputs.changelog_warning != '' }}
+        continue-on-error: true
+        uses: tsickert/discord-webhook@v5.3.0
+        with:
+          webhook-url: ${{ secrets.DEPLOY_DISCORD_WEBHOOK }}
+          username: "Deploy Docs (Warning) 🤖"
+          content: |
+            Generated changelog link warning (deployment can continue).
+            ${{ steps.vuepress.outputs.changelog_warning }}
+            <https://github.com/needle-tools/needle-engine-support/actions/runs/${{ github.run_id }}>
 
       # deploy to FTP
       - name: Deploy to FTP
@@ -112,7 +144,10 @@ jobs:
         with:
           webhook-url: ${{ secrets.DEPLOY_DISCORD_WEBHOOK }}
           username: "Deploy Docs (Error) 🤖"
-          content: "Docs have **failed** to update:\n<https://github.com/needle-tools/needle-engine-support/actions/runs/${{ github.run_id }}>\n`${{ github.event.head_commit.message }}${{github.event.client_payload.reason}}`"
+          content: |
+            Docs have **failed** to update.
+            ${{ needs.docs.outputs.build_failure_reason || 'See the failed step in the workflow run for details.' }}
+            <https://github.com/needle-tools/needle-engine-support/actions/runs/${{ github.run_id }}>
 
 
   notify_discord_by_contribution:

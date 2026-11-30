@@ -7,6 +7,7 @@ import { registerComponentsPlugin } from '@vuepress/plugin-register-components'
 // import { pwaPlugin } from '@vuepress/plugin-pwa'
 import { shikiPlugin } from '@vuepress/plugin-shiki'
 import { markdownChartPlugin } from '@vuepress/plugin-markdown-chart'
+import { checkMarkdownLink, linksCheckPlugin } from '@vuepress/plugin-links-check'
 
 import { rendererRich, transformerTwoslash } from '@shikijs/twoslash';
 import { fromMarkdown } from 'mdast-util-from-markdown';
@@ -217,10 +218,7 @@ const defaultThemeOpts: DefaultThemeOptions = {
     themePlugins: {
         backToTop: false,
         prismjs: false,
-        linksCheck: {
-            dev: true,
-            build: 'error',
-        }
+        linksCheck: false,
     },
     navbar: [
         {
@@ -430,6 +428,22 @@ export default defineUserConfig({
     pagePatterns: patterns,
     // locales: siteLocaleOptions,
     plugins: [
+        linksCheckPlugin({ build: false }),
+        {
+            name: 'docs-build-link-check',
+            onInitialized(app) {
+                if (!app.env.isBuild) return;
+
+                let hasBrokenDocsLinks = false;
+                for (const page of app.pages) {
+                    const hasBrokenLinks = checkMarkdownLink(page, app, () => false);
+                    if (hasBrokenLinks && !page.filePathRelative?.startsWith('reference/changelogs/')) {
+                        hasBrokenDocsLinks = true;
+                    }
+                }
+                if (hasBrokenDocsLinks) throw new Error('Dead links found in markdown, please check the console logs for details');
+            },
+        },
         /*
           Search is Needle Search, not a plugin: components/SearchBox.vue is
           picked up by registerComponentsPlugin below, and the default theme
