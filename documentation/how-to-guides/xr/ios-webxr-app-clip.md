@@ -200,6 +200,17 @@ From then on, when an iOS visitor taps *Enter AR*, Needle Engine opens your bran
 The value must use the branded `/x/<your-experience>` link we set up for you, or a sub-path covered by that registered prefix. Query parameters on the branded link do not require another App Clip card registration. If `appClipUrl` includes query parameters, the engine keeps them. It does not automatically add query parameters from the current page. For example, `appClipUrl = "your-experience"` resolves to `https://appclip.needle.tools/x/your-experience`. Available in Needle Engine 5.1.0 and later.
 :::
 
+### Returning to Safari after a Needle Go AR session
+
+Add `returnTo` to the App Clip launch link to choose which page Safari opens when the user exits the Needle Go AR session. Use a URL-encoded HTTPS destination. Both generic `/ar` links and branded `/x/` links support it.
+
+```text
+https://appclip.needle.tools/ar?url=https%3A%2F%2Fexample.com%2Far%2Fstation1&returnTo=https%3A%2F%2Fexample.com%2Fmap%2Fstation1
+https://appclip.needle.tools/x/my-project/station1/?returnTo=https%3A%2F%2Fexample.com%2Fmap%2Fstation1
+```
+
+Include the same parameter when setting `NeedleXRSession.appClipUrl`. Without `returnTo`, Needle Go uses `url` if present, then the launch URL itself.
+
 ## Troubleshooting
 
 ### AR experiences aren't working
