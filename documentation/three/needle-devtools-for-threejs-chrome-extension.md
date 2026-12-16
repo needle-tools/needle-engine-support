@@ -226,6 +226,16 @@ The baked result lands in the running scene, and a toggle switches between the o
 
 Baking runs in your browser, and the mesh is not uploaded. Keeping a baked result needs the Mesh Baker; sending meshes over and looking at what comes back does not.
 
+### Comments and Threads
+
+Leave private feedback for your team on a website, a scene object, or a property in the Inspector. Start a page-level discussion from the **Threads** panel, or use the comment action on the object or property you want to discuss.
+
+- **Review in context.** Open a thread from its scene marker and return to the camera view saved with a comment.
+- **Follow the conversation.** Reply in a thread, @mention teammates, and find mentions in the **Inbox**. Scene markers show when a thread has unread replies.
+- **Export feedback.** Download a thread or the page's feedback as Markdown, or keep a local Markdown file updated while the Inspector is open.
+
+Starting threads on local development websites requires [Needle Inspector Pro](#free-vs-pro).
+
 ## Free vs Pro
 
 The free version includes scene inspection, performance stats, and property editing on ordinary public websites. Pro adds editing on development servers, full resource lists and generated shader code, node-graph drill-down, AI tools, and export.
