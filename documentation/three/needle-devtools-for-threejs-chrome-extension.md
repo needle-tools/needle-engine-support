@@ -160,6 +160,14 @@ Track frame rate, memory use, and rendering work over time. Pause the graphs to 
 - **Events**: jank and big loads marked on the timeline — a long frame names the function and file behind it, and in local development you can **jump straight to the line of code** that caused the stall
 - **Pause** at any moment to read the numbers behind a spike
 
+#### GPU Profiling and AI Reports
+
+Choose **Measure** next to **GPU time / frame** to see how much time the GPU spends on each frame. Hover the row for a breakdown by render pass, such as shadows, scene rendering, and post-processing, where available. Timing support depends on the browser, GPU, and renderer's timestamp support.
+
+Choose **Copy report for AI** to copy a Markdown report with the performance score, scene metrics, potential texture and mesh memory savings, and timeline events. The report includes GPU timings and the scripts associated with slow frames when available. Paste it into your AI assistant to investigate a slow scene.
+
+GPU profiling and copying the full report require [Needle Inspector Pro](#free-vs-pro).
+
 ### Resources & Memory
 
 Inspect loaded textures, geometries, and materials with estimated memory use. Track what loads and unloads to investigate memory growth and potential memory leaks in your three.js scene.
