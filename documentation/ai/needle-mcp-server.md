@@ -9,14 +9,32 @@
     <img src="/imgs/mcp-logo.webp" style="max-height:70px;" title="MCP Logo" alt="MCP Logo"/>
 </div>
 
-# Needle MCP Server — Local AI for Needle
+# Needle MCP Server – Local AI for Needle
 
-Talk to your AI assistant about your local and online 3D scenes! Connect Claude, Cursor, or other AI tools to the Needle MCP Server so you can explore your three.js scenes, edit objects, and get help — all through natural conversation.
+Talk to your AI assistant about your local and online 3D scenes! Connect Claude, Cursor, or other AI tools to the Needle MCP Server so you can explore your three.js scenes, edit objects, and get help – all through natural conversation.
 
 ### Quick Start
 
-1. [Configure your AI assistant](#how-to-connect) to run `npx -y needle-cloud mcp` as an MCP server.
-2. Start your AI assistant. It launches the MCP command for you. The command reuses or starts the shared local server at `localhost:8424`, so the Needle Inspector and editor integrations can connect too.
+1. Copy this prompt into your AI assistant to set up Needle MCP.
+
+   <div class="ai-setup-prompt">
+
+   ```text
+   Connect this AI assistant to the Needle MCP Server.
+   Configure an MCP server named needle using the command
+   npx -y needle-cloud mcp (stdio). Reuse any existing configuration.
+
+   If only HTTP is supported or manual setup is required, follow
+   https://engine.needle.tools/docs/ai/needle-mcp-server#how-to-connect
+
+   Verify the connection by listing Needle tools and searching the docs.
+   Tell me if I need to restart the assistant or take any manual steps.
+   ```
+
+   </div>
+
+   You can also [set up your assistant manually](#how-to-connect).
+2. Restart your AI assistant if required. It launches the MCP command for you. The command reuses or starts the shared local server at `localhost:8424`, so the Needle Inspector and editor integrations can connect too.
 3. Ask about Needle Engine, your project, or your 3D scenes.
 
 If your AI client only supports an HTTP MCP URL, see [Local Server (HTTP)](#local-server-http) below.
@@ -34,7 +52,7 @@ Works with Claude Desktop, Cursor, VS Code Copilot, Antigravity, and more.
 > "Change the main light color to warm orange"\
 > "Why is my scene running slowly?"
 
-Your agent can also pull the edits you made by hand in the [Needle Inspector](/docs/three/needle-devtools-for-threejs-chrome-extension) and apply them to your source code — tweak a material in the browser, then ask your AI to make it permanent.
+Your agent can also pull the edits you made by hand in the [Needle Inspector](/docs/three/needle-devtools-for-threejs-chrome-extension) and apply them to your source code – tweak a material in the browser, then ask your AI to make it permanent.
 
 ## How to Connect
 
@@ -77,7 +95,7 @@ Save the configuration, fully quit Claude Desktop, and reopen it. It starts the 
    codex mcp add needle -- npx -y needle-cloud mcp
    ```
 
-2. Start using Codex — it will automatically connect to the Needle MCP server!
+2. Start using Codex – it will automatically connect to the Needle MCP server!
 
 
 
@@ -108,7 +126,7 @@ If you need an HTTP connection, start `npx needle-cloud start` and add a server 
 
 2. **Important**: Switch to Agent Mode (not Ask Mode)
 
-3. Just ask naturally — Cursor will use Needle tools automatically!
+3. Just ask naturally – Cursor will use Needle tools automatically!
 
 <details>
 <summary>HTTP alternative</summary>
@@ -168,10 +186,10 @@ The Needle MCP Server comes with built-in tools that are always available, even 
 | Search Files | Search project files by regex pattern, with optional glob and result limit. |
 | List Files | List files in the project directories, with optional glob pattern and recursion. |
 | Read Log | Read or search the editor log file by keyword. |
-| Read glTF / GLB | Summarize a glTF/GLB file — nodes, meshes, materials, animations, extensions. Supports JSON pointer queries. |
+| Read glTF / GLB | Summarize a glTF/GLB file – nodes, meshes, materials, animations, extensions. Supports JSON pointer queries. |
 
 :::tip No MCP? Use the Search API
-The Search tool's knowledge base is also a public HTTP endpoint — see [Search API](/docs/ai/#search-api). Handy for agents without MCP support, CI scripts, or your own tooling.
+The Search tool's knowledge base is also a public HTTP endpoint – see [Search API](/docs/ai/#search-api). Handy for agents without MCP support, CI scripts, or your own tooling.
 :::
 
 ## <logo-header logo="/blender/logo.png" alt="Blender">Blender Tools</logo-header>
@@ -185,7 +203,7 @@ When you're using the **[Needle Blender add-on](/docs/blender/)**, it also regis
 | Selected Objects | Read the current Blender selection, optionally with full object details. |
 | Object Selection | Select one or more Blender objects by name and set the active object. |
 | Scene Settings | Read Needle scene settings such as compression, XR, networking, rendering, and export-related options. |
-| Change Scene Settings | Change those scene settings — they control which components are implicitly added during export. |
+| Change Scene Settings | Change those scene settings – they control which components are implicitly added during export. |
 | Add Component | Add a Needle component to a Blender object and optionally set initial properties. |
 | Component Properties | Change one or more properties on an existing Needle component. |
 | Object Transform | Move, rotate, and scale Blender objects. |
@@ -250,8 +268,8 @@ Use this as the command in your AI client's MCP configuration. The client starts
 ```
 
 ::: tip Looking for something else?
-- [**AI for Needle Engine**](/docs/ai/) — Coding skills, prompt files, and AI workflows
-- [**WebMCP**](/docs/ai/webmcp) — Let the AI agent in your browser operate Needle web apps directly
-- [**Needle Inspector for Chrome**](/docs/three/needle-devtools-for-threejs-chrome-extension) — Chat with your AI about live 3D scenes
-- [**three.js Integration**](/docs/three/) — Using Needle with any three.js project
+- [**AI for Needle Engine**](/docs/ai/) – Coding skills, prompt files, and AI workflows
+- [**WebMCP**](/docs/ai/webmcp) – Let the AI agent in your browser operate Needle web apps directly
+- [**Needle Inspector for Chrome**](/docs/three/needle-devtools-for-threejs-chrome-extension) – Chat with your AI about live 3D scenes
+- [**three.js Integration**](/docs/three/) – Using Needle with any three.js project
 :::
